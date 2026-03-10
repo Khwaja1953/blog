@@ -4,17 +4,26 @@
   <head>
   <%- include('head') %>
     <title>Home</title>
+    <style>
+      #img{
+        width: 500px;  
+        margin: 20px auto;
+      }
+      #p{
+        margin: 2px 0px 40px 20px;
+      }
+    </style>
 </head>
 
 <body>
   <%- include('navbar') %>
     <div>
         <div class="card" style="width: 100vw;">
-  <img src="<%= blog.image %>" class="card-img-top" alt="...">
+  <img src="<%= blog.image %>" id="img" class="card-img-top" alt="...">
   <div class="card-body">
     <h2><%= blog.title %></h2>
     <pre class="card-text"><%= blog.body %></pre>
-    <p><strong>Blog By: <%= blog.createdBy.name %></strong></p>
+    <p>Blog By:<strong> <%= blog.createdBy.name %></strong></p>
     <b>CreatedAt: <%= blog.createdAt %></b>
   </div>
 </div>
@@ -27,7 +36,7 @@
 
       <div>
         <p><strong><%= comment.userId.name %></strong></p>
-        <p><%= comment.comment %></p>
+        <p id="p"><%= comment.comment %></p>
       </div>
 
     <% } )} %>
